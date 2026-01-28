@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: rgb(75, 205, 245);
+    padding: 20px;
+}
+
+.logo {
+    width: 45%;
+    border-radius: 10px;
+}
+
+.producer {
+    display: flex;
+    width: 30%;
+    justify-content: space-around;
+
+}
+
+.name {
+    color: wheat;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(6, 107, 141, 0.67);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: rgb(171, 62, 22);
+    margin-bottom: 30px;
+    font-size: 3rem;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+}
+
+.tab {
+    padding: 10px 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 2rem;
+    font-weight: bolder;
+    color: #666;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+}
+
+.tab.active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.input-section {
+    margin-bottom: 30px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 700;
+    color: navy;
+    font-size: 2rem;
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.hint {
+    font-size: 21px;
+    color: rgb(112, 32, 3);
+    margin-top: 3px;
+    font-weight: 800;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 10px 20px;
+    background: #052569;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 24px;
+    transition: background 0.3s;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button:hover {
+    background: #062579;
+}
+
+button.secondary {
+    background: #2e81f5;
+}
+
+button.secondary:hover {
+    background: #475569;
+}
+
+.results {
+    margin-top: 30px;
+}
+
+.result-item {
+    background: #9ef2f2;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border-left: 4px solid #2563eb;
+    font-size: 1.3rem;
+}
+
+.result-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.result-value {
+    font-family: 'Courier New', monospace;
+    color: #1e293b;
+}
+
+.venn-container {
+    margin-top: 30px;
+    text-align: center;
+}
+
+svg {
+    max-width: 100%;
+    height: auto;
+}
+
+.circle {
+    fill: none;
+    stroke: #000;
+    stroke-width: 2;
+}
+
+.set-label {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.element-text {
+    font-size: 14px;
+    font-family: 'Courier New', monospace;
+}
+
+.universe-label {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.keyboard {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    border: 1px solid #ddd;
+}
+
+.keyboard-title {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.keyboard-row {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+}
+
+.key {
+    padding: 12px 16px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    min-width: 50px;
+    text-align: center;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+.key:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+.key:active {
+    transform: scale(0.95);
+    background: #cbd5e1;
+}
+
+.key.wide {
+    min-width: 100px;
+}
+
+.key.special {
+    background: #fee2e2;
+}
+
+.key.special:hover {
+    background: #fecaca;
+}
+
+.active-input-indicator {
+    background: #dbeafe;
+    padding: 8px 12px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #1e40af;
+}

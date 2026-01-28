@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Set Theory Calculator</title>
+    <link rel="stylesheet" href="set.css">
+
+</head>
+
+<body>
+    <div class="container">
+        <div class="producer">
+            <img class="logo" src="file_00000000228c722fb23112884941b4cf.png" alt="">
+            <div class="name">
+                MICBREEZE
+            </div>
+        </div>
+        <h1>Set Theory Calculator with Venn Diagrams</h1>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('two-set')">2 Sets (A, B)</button>
+            <button class="tab" onclick="switchTab('three-set')">3 Sets (A, B, C)</button>
+        </div>
+
+        <!-- 2 Set Tab -->
+        <div id="two-set" class="tab-content active">
+            <div class="input-section">
+                <div class="input-group">
+                    <label>Set A (comma-separated values):</label>
+                    <input type="text" id="setA2" placeholder="e.g., 1, 2, 3, 4, 5">
+                    <div class="hint">Enter numbers or text separated by commas</div>
+                </div>
+                <div class="input-group">
+                    <label>Set B (comma-separated values):</label>
+                    <input type="text" id="setB2" placeholder="e.g., 4, 5, 6, 7, 8">
+                </div>
+                <div class="input-group">
+                    <label>Universal Set U (optional):</label>
+                    <input type="text" id="setU2" placeholder="e.g., 1, 2, 3, 4, 5, 6, 7, 8, 9, 10">
+                    <div class="hint">If left empty, U will be the union of all sets</div>
+                </div>
+            </div>
+
+            <div class="keyboard">
+                <div class="active-input-indicator" id="activeInput2">Click on an input field above, then use the
+                    keyboard below</div>
+                <div class="keyboard-title">On-Screen Keyboard</div>
+                <div class="keyboard-row">
+                    <button class="key" onclick="addToInput('1')">1</button>
+                    <button class="key" onclick="addToInput('2')">2</button>
+                    <button class="key" onclick="addToInput('3')">3</button>
+                    <button class="key" onclick="addToInput('4')">4</button>
+                    <button class="key" onclick="addToInput('5')">5</button>
+                    <button class="key" onclick="addToInput('6')">6</button>
+                    <button class="key" onclick="addToInput('7')">7</button>
+                    <button class="key" onclick="addToInput('8')">8</button>
+                    <button class="key" onclick="addToInput('9')">9</button>
+                    <button class="key" onclick="addToInput('0')">0</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" onclick="addToInput('a')">a</button>
+                    <button class="key" onclick="addToInput('b')">b</button>
+                    <button class="key" onclick="addToInput('c')">c</button>
+                    <button class="key" onclick="addToInput('d')">d</button>
+                    <button class="key" onclick="addToInput('e')">e</button>
+                    <button class="key" onclick="addToInput('f')">f</button>
+                    <button class="key" onclick="addToInput('g')">g</button>
+                    <button class="key" onclick="addToInput('h')">h</button>
+                    <button class="key" onclick="addToInput('i')">i</button>
+                    <button class="key" onclick="addToInput('j')">j</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" onclick="addToInput('k')">k</button>
+                    <button class="key" onclick="addToInput('l')">l</button>
+                    <button class="key" onclick="addToInput('m')">m</button>
+                    <button class="key" onclick="addToInput('n')">n</button>
+                    <button class="key" onclick="addToInput('o')">o</button>
+                    <button class="key" onclick="addToInput('p')">p</button>
+                    <button class="key" onclick="addToInput('q')">q</button>
+                    <button class="key" onclick="addToInput('r')">r</button>
+                    <button class="key" onclick="addToInput('s')">s</button>
+                    <button class="key" onclick="addToInput('t')">t</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" onclick="addToInput('u')">u</button>
+                    <button class="key" onclick="addToInput('v')">v</button>
+                    <button class="key" onclick="addToInput('w')">w</button>
+                    <button class="key" onclick="addToInput('x')">x</button>
+                    <button class="key" onclick="addToInput('y')">y</button>
+                    <button class="key" onclick="addToInput('z')">z</button>
+                    <button class="key" onclick="addToInput(', ')">, (Comma)</button>
+                    <button class="key wide" onclick="addToInput(' ')">Space</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key special wide" onclick="backspaceInput()">⌫ Backspace</button>
+                    <button class="key special wide" onclick="clearCurrentInput()">Clear Field</button>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button onclick="calculate2Sets()">Calculate All Operations</button>
+                <button class="secondary" onclick="clearResults()">Clear</button>
+            </div>
+
+            <div id="results2" class="results"></div>
+            <div id="venn2" class="venn-container"></div>
+        </div>
+
+        <!-- 3 Set Tab -->
+        <div id="three-set" class="tab-content">
+            <div class="input-section">
+                <div class="input-group">
+                    <label>Set A (comma-separated values):</label>
+                    <input type="text" id="setA3" placeholder="e.g., 1, 2, 3, 4, 5">
+                </div>
+                <div class="input-group">
+                    <label>Set B (comma-separated values):</label>
+                    <input type="text" id="setB3" placeholder="e.g., 3, 4, 5, 6, 7">
+                </div>
+                <div class="input-group">
+                    <label>Set C (comma-separated values):</label>
+                    <input type="text" id="setC3" placeholder="e.g., 5, 6, 7, 8, 9">
+                </div>
+                <div class="input-group">
+                    <label>Universal Set U (optional):</label>
+                    <input type="text" id="setU3" placeholder="e.g., 1, 2, 3, 4, 5, 6, 7, 8, 9, 10">
+                    <div class="hint">If left empty, U will be the union of all sets</div>
+                </div>
+            </div>
+
+            <div class="keyboard">
+                <div class="active-input-indicator" id="activeInput3">Click on an input field above, then use the
+                    keyboard below</div>
+                <div class="keyboard-title">On-Screen Keyboard</div>
+                <div class="keyboard-row">
+                    <button class="key" onclick="addToInput('1')">1</button>
+                    <button class="key" onclick="addToInput('2')">2</button>
+                    <button class="key" onclick="addToInput('3')">3</button>
+                    <button class="key" onclick="addToInput('4')">4</button>
+                    <button class="key" onclick="addToInput('5')">5</button>
+                    <button class="key" onclick="addToInput('6')">6</button>
+                    <button class="key" onclick="addToInput('7')">7</button>
+                    <button class="key" onclick="addToInput('8')">8</button>
+                    <button class="key" onclick="addToInput('9')">9</button>
+                    <button class="key" onclick="addToInput('0')">0</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" onclick="addToInput('a')">a</button>
+                    <button class="key" onclick="addToInput('b')">b</button>
+                    <button class="key" onclick="addToInput('c')">c</button>
+                    <button class="key" onclick="addToInput('d')">d</button>
+                    <button class="key" onclick="addToInput('e')">e</button>
+                    <button class="key" onclick="addToInput('f')">f</button>
+                    <button class="key" onclick="addToInput('g')">g</button>
+                    <button class="key" onclick="addToInput('h')">h</button>
+                    <button class="key" onclick="addToInput('i')">i</button>
+                    <button class="key" onclick="addToInput('j')">j</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" onclick="addToInput('k')">k</button>
+                    <button class="key" onclick="addToInput('l')">l</button>
+                    <button class="key" onclick="addToInput('m')">m</button>
+                    <button class="key" onclick="addToInput('n')">n</button>
+                    <button class="key" onclick="addToInput('o')">o</button>
+                    <button class="key" onclick="addToInput('p')">p</button>
+                    <button class="key" onclick="addToInput('q')">q</button>
+                    <button class="key" onclick="addToInput('r')">r</button>
+                    <button class="key" onclick="addToInput('s')">s</button>
+                    <button class="key" onclick="addToInput('t')">t</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key" onclick="addToInput('u')">u</button>
+                    <button class="key" onclick="addToInput('v')">v</button>
+                    <button class="key" onclick="addToInput('w')">w</button>
+                    <button class="key" onclick="addToInput('x')">x</button>
+                    <button class="key" onclick="addToInput('y')">y</button>
+                    <button class="key" onclick="addToInput('z')">z</button>
+                    <button class="key" onclick="addToInput(', ')">, (Comma)</button>
+                    <button class="key wide" onclick="addToInput(' ')">Space</button>
+                </div>
+                <div class="keyboard-row">
+                    <button class="key special wide" onclick="backspaceInput()">⌫ Backspace</button>
+                    <button class="key special wide" onclick="clearCurrentInput()">Clear Field</button>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button onclick="calculate3Sets()">Calculate All Operations</button>
+                <button class="secondary" onclick="clearResults()">Clear</button>
+            </div>
+
+            <div id="results3" class="results"></div>
+            <div id="venn3" class="venn-container"></div>
+        </div>
+    </div>
+
+    <script src="set.js"></script>
+</body>
+
+</html>
